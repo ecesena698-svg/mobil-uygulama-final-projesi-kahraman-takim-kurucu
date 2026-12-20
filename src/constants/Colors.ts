@@ -14,6 +14,14 @@ export const Colors = {
   success: '#22a06b',
 };
 
+// Zorluk etiketlerinin renkleri (API'deki değerler).
+export const DifficultyColors: Record<string, string> = {
+  Kolay: '#22a06b',
+  Orta: '#e2a400',
+  Zor: '#f76b15',
+  'Çok Zor': '#e5484d',
+};
+
 // NOT: Karakter portresi yerine rol rozeti (ikon + renk) kullanılacak.
 // İkonlar expo-symbols (SymbolView) ile çizilir: iOS'ta SF Symbols,
 // Android ve web'de Material Symbols adları kullanılır.

@@ -1,0 +1,84 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
+import { Colors, DifficultyColors, getRoleBadge } from '@/constants/Colors';
+import type { Character } from '@/types/character';
+
+type CharacterCardProps = {
+  character: Character;
+  onPress: () => void;
+  inTeam?: boolean; // Takımdaysa "Takımda" işareti gösterilir
+};
+
+// Portre görseli yerine rol rozeti (ikon + renk) kullanılır.
+export default function CharacterCard({ character, onPress, inTeam = false }: CharacterCardProps) {
+  const badge = getRoleBadge(character.role);
+  const difficultyColor = DifficultyColors[character.difficulty] ?? Colors.muted;
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${character.name}, ${character.role}, ${character.difficulty}${inTeam ? ', takımda' : ''}`}
+      style={({ pressed }) => [styles.card, inTeam && styles.cardInTeam, pressed && styles.pressed]}
+    >
+      <View style={[styles.badge, { backgroundColor: badge.color }]}>
+        <SymbolView name={badge.icon} tintColor={Colors.white} size={28} />
+      </View>
+
+      <View style={styles.info}>
+        <Text style={styles.name} numberOfLines={1}>
+          {character.name}
+        </Text>
+        <Text style={[styles.role, { color: badge.color }]}>{character.role}</Text>
+        <View style={[styles.difficulty, { backgroundColor: difficultyColor }]}>
+          <Text style={styles.difficultyText}>{character.difficulty}</Text>
+        </View>
+      </View>
+
+      {inTeam && (
+        <View style={styles.teamTag}>
+          <Text style={styles.teamTagText}>Takımda</Text>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 12,
+    gap: 12,
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  cardInTeam: { borderColor: Colors.gold },
+  pressed: { opacity: 0.7 },
+  badge: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  info: { flex: 1, gap: 4 },
+  name: { fontSize: 16, fontWeight: 'bold', color: Colors.navy },
+  role: { fontSize: 14, fontWeight: '600' },
+  difficulty: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 6,
+  },
+  difficultyText: { fontSize: 12, fontWeight: 'bold', color: Colors.white },
+  teamTag: {
+    backgroundColor: Colors.gold,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  teamTagText: { fontSize: 12, fontWeight: 'bold', color: Colors.navy },
+});
