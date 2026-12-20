@@ -16,3 +16,6 @@ export type Character = {
   description: string;
   stats: CharacterStats;
 };
+
+// Veri çekme durumu: yükleniyor / hata / boş liste / başarılı.
+export type LoadStatus = 'loading' | 'error' | 'empty' | 'success';
