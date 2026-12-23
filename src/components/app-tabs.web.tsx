@@ -28,6 +28,9 @@ export default function AppTabs() {
           <TabTrigger name="characters" href="/characters" asChild>
             <TabButton>Kahramanlar</TabButton>
           </TabTrigger>
+          <TabTrigger name="team" href="/team" asChild>
+            <TabButton>Takımım</TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>

@@ -1,14 +1,15 @@
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import ActionButton from '@/components/ActionButton';
 import CharacterCard from '@/components/CharacterCard';
 import { Colors } from '@/constants/Colors';
+import { useCharacterData } from '@/context/CharactersContext';
 import { useTeam } from '@/context/TeamContext';
-import { useCharacters } from '@/hooks/use-characters';
 
 // Kahraman listesi: API verisi FlatList ile kart kart gösterilir.
 export default function CharactersScreen() {
-  const { characters, status, error, retry } = useCharacters();
+  const { characters, status, error, retry } = useCharacterData();
   const { isInTeam } = useTeam();
 
   if (status === 'loading') {
@@ -47,9 +48,7 @@ export default function CharactersScreen() {
           <CharacterCard
             character={item}
             inTeam={isInTeam(item.id)}
-            onPress={() => {
-              // Detay ekranı sonraki adımda bağlanacak.
-            }}
+            onPress={() => router.push(`/character/${item.id}`)}
           />
         )}
       />

@@ -11,6 +11,7 @@ type AddResult = { ok: true } | { ok: false; reason: string };
 type TeamContextValue = {
   team: Character[];
   score: number;
+  isFull: boolean;
   add: (character: Character) => AddResult;
   remove: (id: number) => void;
   clear: () => void;
@@ -46,11 +47,13 @@ export function TeamProvider({ children }: { children: ReactNode }) {
     }
   }, [team, loaded]);
 
+  const isFull = team.length >= TEAM_CAPACITY;
+
   const isInTeam = (id: number) => team.some((c) => c.id === id);
 
   const add = (character: Character): AddResult => {
     if (isInTeam(character.id)) return { ok: false, reason: 'Bu karakter zaten takımda.' };
-    if (team.length >= TEAM_CAPACITY) return { ok: false, reason: 'Takım dolu.' };
+    if (isFull) return { ok: false, reason: 'Takım dolu.' };
     setTeam([...team, character]);
     return { ok: true };
   };
@@ -66,7 +69,7 @@ export function TeamProvider({ children }: { children: ReactNode }) {
   const score = calculateTeamScore(team);
 
   return (
-    <TeamContext value={{ team, score, add, remove, clear, isInTeam }}>
+    <TeamContext value={{ team, score, isFull, add, remove, clear, isInTeam }}>
       {children}
     </TeamContext>
   );
