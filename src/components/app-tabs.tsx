@@ -1,31 +1,23 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
 
-import { Colors } from '@/constants/theme';
+import { Colors } from '@/constants/Colors';
 
+// Alt sekmeler: aktif sekme pastel sarı vurgu alır.
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
-      <NativeTabs.Trigger name="index">
+      backgroundColor={Colors.cream}
+      indicatorColor={Colors.goldPastel}
+      iconColor={{ default: Colors.mutedDark, selected: Colors.goldDark }}
+      labelStyle={{ default: { color: Colors.mutedDark }, selected: { color: Colors.text } }}>
+      <NativeTabs.Trigger name="home">
         <NativeTabs.Trigger.Label>Ana Sayfa</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
-          renderingMode="template"
-        />
+        <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="characters">
         <NativeTabs.Trigger.Label>Kahramanlar</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
+        <NativeTabs.Trigger.Icon sf="square.stack.3d.up.fill" md="layers" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="team">

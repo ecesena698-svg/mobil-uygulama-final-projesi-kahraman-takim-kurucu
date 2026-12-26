@@ -38,12 +38,16 @@ export default function StatBar({
 }
 
 const styles = StyleSheet.create({
-  container: { paddingVertical: 6, paddingHorizontal: 8, borderRadius: 8 },
-  highlighted: { borderWidth: 1, borderColor: Colors.gold },
-  row: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
-  label: { fontSize: 14, color: Colors.mutedDark, textTransform: 'capitalize' },
-  highlightedText: { color: Colors.gold, fontWeight: 'bold' },
-  value: { fontSize: 14, fontWeight: 'bold', color: Colors.navy },
-  track: { height: 8, borderRadius: 4, backgroundColor: Colors.background, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 4 },
+  container: { paddingVertical: 8, paddingHorizontal: 10, borderRadius: 10 },
+  highlighted: {
+    borderWidth: 1,
+    borderColor: Colors.goldLight,
+    backgroundColor: Colors.goldPastel,
+  },
+  row: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
+  label: { fontSize: 15, fontWeight: '700', color: Colors.text, textTransform: 'capitalize' },
+  highlightedText: { color: Colors.goldDark },
+  value: { fontSize: 15, fontWeight: '800', color: Colors.text },
+  track: { height: 6, borderRadius: 3, backgroundColor: '#ece8dd', overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: 3 },
 });

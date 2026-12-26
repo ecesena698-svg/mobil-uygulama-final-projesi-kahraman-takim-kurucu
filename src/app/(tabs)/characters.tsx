@@ -11,9 +11,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import ActionButton from '@/components/ActionButton';
 import CharacterCard from '@/components/CharacterCard';
-import { Colors } from '@/constants/Colors';
+import ScreenHeader from '@/components/ScreenHeader';
+import { Colors, SkyGradient } from '@/constants/Colors';
 import { useCharacterData } from '@/context/CharactersContext';
 import { useTeam } from '@/context/TeamContext';
 import type { Character } from '@/types/character';
@@ -43,7 +45,7 @@ export default function CharactersScreen() {
   if (status === 'loading') {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color={Colors.gold} />
+        <ActivityIndicator size="large" color={Colors.goldDark} />
         <Text style={styles.message}>Yükleniyor...</Text>
       </View>
     );
@@ -77,8 +79,15 @@ export default function CharactersScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <ScreenHeader title="Kahramanlar" showBadge />
+
       <View style={styles.searchRow}>
+        <SymbolView
+          name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }}
+          tintColor={Colors.muted}
+          size={18}
+        />
         <TextInput
           style={styles.input}
           value={query}
@@ -150,34 +159,36 @@ export default function CharactersScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1, backgroundImage: SkyGradient },
   searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    margin: 16,
-    marginBottom: 8,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.muted,
-    backgroundColor: Colors.white,
-  },
-  input: { flex: 1, paddingVertical: 10, fontSize: 16, color: Colors.navy },
-  clearButton: { padding: 8 },
-  clearText: { fontSize: 16, color: Colors.mutedDark },
-  roleScroll: { flexGrow: 0 },
-  roleRow: { paddingHorizontal: 16, gap: 8 },
-  roleButton: {
-    paddingVertical: 6,
+    gap: 8,
+    marginHorizontal: 16,
+    marginBottom: 12,
     paddingHorizontal: 14,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: Colors.navy,
-    backgroundColor: Colors.white,
+    borderColor: Colors.border,
+    backgroundColor: Colors.cream,
   },
-  roleButtonSelected: { backgroundColor: Colors.navy },
-  roleText: { fontSize: 14, color: Colors.navy },
-  roleTextSelected: { color: Colors.gold, fontWeight: 'bold' },
+  input: { flex: 1, paddingVertical: 12, fontSize: 15, color: Colors.text },
+  clearButton: { padding: 6 },
+  clearText: { fontSize: 16, color: Colors.mutedDark },
+  // flexShrink: 0 → altındaki FlatList bu satırı sıkıştırıp butonları kesmesin.
+  roleScroll: { flexGrow: 0, flexShrink: 0 },
+  roleRow: { paddingHorizontal: 16, paddingVertical: 2, gap: 6, alignItems: 'center' },
+  roleButton: {
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: Colors.cream,
+  },
+  roleButtonSelected: { backgroundColor: Colors.text, borderColor: Colors.text },
+  roleText: { fontSize: 13, fontWeight: '600', color: Colors.text },
+  roleTextSelected: { color: Colors.white, fontWeight: '800' },
   pressed: { opacity: 0.7 },
   list: { padding: 16, gap: 12 },
   emptyResult: { alignItems: 'center', gap: 16, paddingTop: 32 },
@@ -187,7 +198,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 24,
     gap: 16,
-    backgroundColor: Colors.background,
+    backgroundImage: SkyGradient,
   },
   message: { fontSize: 16, color: Colors.mutedDark, textAlign: 'center' },
 });

@@ -28,7 +28,7 @@ export default function ActionButton({
         disabled && styles.disabled,
       ]}
     >
-      <Text style={[styles.text, variant === 'secondary' && styles.secondaryText]}>{title}</Text>
+      <Text style={[styles.text, variant === 'danger' && styles.dangerText]}>{title}</Text>
     </Pressable>
   );
 }
@@ -37,14 +37,19 @@ const styles = StyleSheet.create({
   button: {
     paddingVertical: 14,
     paddingHorizontal: 20,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
   },
-  primary: { backgroundColor: Colors.gold },
-  secondary: { backgroundColor: Colors.white, borderWidth: 1, borderColor: Colors.navy },
-  danger: { backgroundColor: Colors.danger },
-  pressed: { opacity: 0.7 },
+  // Altın, alt kenarı koyu: 3D hissi verir.
+  primary: {
+    backgroundImage: `linear-gradient(180deg, ${Colors.goldLight} 0%, ${Colors.gold} 100%)`,
+    borderBottomWidth: 4,
+    borderBottomColor: Colors.goldDark,
+  },
+  secondary: { backgroundColor: Colors.white, borderWidth: 1, borderColor: Colors.border },
+  danger: { backgroundColor: Colors.dangerPastel, borderWidth: 1, borderColor: '#f5c2c2' },
+  pressed: { opacity: 0.8, transform: [{ translateY: 2 }] },
   disabled: { opacity: 0.4 },
-  text: { color: Colors.white, fontSize: 16, fontWeight: 'bold' },
-  secondaryText: { color: Colors.navy },
+  text: { color: Colors.text, fontSize: 17, fontWeight: '800' },
+  dangerText: { color: Colors.danger },
 });

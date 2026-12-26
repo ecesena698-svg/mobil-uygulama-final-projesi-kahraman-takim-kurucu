@@ -1,56 +1,77 @@
-# Welcome to your Expo app 👋
+# Kahraman Takım Kurucu
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+DOT311 Mobil Uygulama Geliştirme I — Final Projesi
 
-## Get started
+Oyuncunun karakterleri inceleyip kendi takımını kurabildiği bir Expo / React Native uygulaması.
 
-1. Install dependencies
+## Öğrenci Bilgileri
 
-   ```bash
-   npm install
-   ```
+- **Ad Soyad:** Ece Sena Çetin
+- **Öğrenci Numarası:** _(buraya numaranı yaz)_
 
-2. Start the app
+## Kişisel Kural
 
-   ```bash
-   npx expo start
-   ```
+Öğrenci numaramın son hanesi **1** olduğu için:
 
-In the output, you'll find options to open the app in a
+| Kural | Değer |
+|---|---|
+| Takım kapasitesi | **3** |
+| Ağırlıklı stat | **power** |
+| Takım Puanı | 4 stat toplamı (power + defense + magic + speed) + power toplamı |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Örnek: Aelthos + Lyra + Ignis → 710 + 235 = **945**
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Kurallar tek yerde tutulur: `src/constants/teamRules.ts`
 
-## Get a fresh project
+## Figma
 
-When you're ready, run:
+https://www.figma.com/design/m30wIyuDg4f9O6tLsK4bsA/Untitled?node-id=0-1&t=L4wgrMpuEy430pY9-1
 
-```bash
-npm run reset-project
+## Özellikler
+
+- **Karşılama:** Başlık, kalkan rozeti ve "BAŞLA" butonu.
+- **Ana Sayfa (Takım Kurma):** Takım kuralları ve "Takımını Kur" butonu.
+- **Kahramanlar:** Veri GitHub'dan `useEffect` + `fetch` ile bir kez çekilir; yükleniyor / hata / tekrar dene durumları var. `FlatList` ile listelenir; arama (`TextInput`) ve rol filtresi (`Pressable`) birlikte çalışır. Takımdaki kahramanlarda "Takımda" işareti görünür.
+- **Kahraman Detayı:** Yalnızca `id` parametresiyle açılır, karakter önceden çekilen veriden bulunur. Statlar renkli barlarla gösterilir, power vurgulanır. Takım doluyken "Takıma Ekle" butonu pasiftir.
+- **Takımım:** Takımdaki kahramanlar, "Çıkar" butonları, takım puanı ve boş takım mesajı.
+- **Takım verisi:** Context API ile tutulur, AsyncStorage ile kaydedilir (uygulama kapanınca kaybolmaz). Aynı kahraman iki kez eklenemez.
+
+## Klasör Yapısı
+
+```
+src/
+├── app/                    → Ekranlar (Expo Router)
+│   ├── _layout.tsx         → Stack + Provider'lar
+│   ├── index.tsx           → Karşılama
+│   ├── character/[id].tsx  → Kahraman Detayı
+│   └── (tabs)/             → Ana Sayfa, Kahramanlar, Takımım sekmeleri
+├── components/             → ActionButton, CharacterCard, StatBar, ScreenHeader, app-tabs
+├── constants/              → Colors, teamRules, characterImages
+├── context/                → CharactersContext, TeamContext
+├── hooks/                  → use-characters
+├── services/               → characterApi
+└── types/                  → character
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Çalıştırma
 
-### Other setup steps
+```bash
+npm install
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Expo Go ile QR kodu okutarak açılabilir.
 
-## Learn more
+## Yapay Zekâ Kullanımı
 
-To learn more about developing your project with Expo, look at the following resources:
+Projede Claude Code (Anthropic) yapay zekâ asistanından adım adım yararlandım. Her adımı ben tanımladım, çıkan kodu okuyup Expo Go'da test ettim ve commit'ledim.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Yapay zekâdan yararlanılan kısımlar:
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Tiplerin, takım kurallarının (`teamRules.ts`) ve renk sabitlerinin ilk hâli.
+- `ActionButton`, `CharacterCard`, `StatBar` ve `ScreenHeader` bileşenleri.
+- Veri çekme servisi ve `use-characters` hook'u (yükleniyor / hata / tekrar dene).
+- `TeamContext` (AsyncStorage kaydı, kapasite ve tekrar kontrolü, takım puanı) ve `CharactersContext`.
+- Ekranlar ve navigasyon yapısı (Stack + Tab), arama ve rol filtresi.
+- Figma tasarımının ekranlara uygulanması ve kullanılmayan şablon dosyalarının temizlenmesi.
+- Bu README'nin taslağı.
