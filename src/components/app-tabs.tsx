@@ -17,7 +17,11 @@ export default function AppTabs() {
 
       <NativeTabs.Trigger name="characters">
         <NativeTabs.Trigger.Label>Kahramanlar</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="square.stack.3d.up.fill" md="layers" />
+        {/* Miğfer ikonu hazır ikon setlerinde yok; kendi PNG'miz (template: sekme rengine boyanır) */}
+        <NativeTabs.Trigger.Icon
+          src={require('@/assets/images/tabIcons/helmet.png')}
+          renderingMode="template"
+        />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="team">
