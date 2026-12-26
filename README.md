@@ -7,7 +7,7 @@ Oyuncunun karakterleri inceleyip kendi takımını kurabildiği bir Expo / React
 ## Öğrenci Bilgileri
 
 - **Ad Soyad:** Ece Sena Çetin
-- **Öğrenci Numarası:** _(buraya numaranı yaz)_
+- **Öğrenci Numarası:** _(241000110081)_
 
 ## Kişisel Kural
 
